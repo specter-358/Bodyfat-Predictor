@@ -1,0 +1,6 @@
+How to Run the Project in VS Code : 
+1. Open VS Code and launch the terminal (View → Terminal).
+2. Navigate to your project folder if needed.
+3. Run the command to install all required libraries:
+--> pip install -r requirements.txt
+--> python app.py

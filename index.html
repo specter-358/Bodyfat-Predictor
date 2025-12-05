@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Body Fat Predictor</title>
+
+<style>
+  /* ---------- Global Dark Theme ---------- */
+  body {
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #0d0d0d;
+    font-family: "Inter", Arial, sans-serif;
+    color: #e5e5e5;
+    min-height: 100vh;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+
+  .note {
+    text-align: center;
+    font-size: 14px;
+    color: #aaaaaa;
+    margin-bottom: 25px;
+  }
+
+  /* ---------- Grid Fix (NO COLLAPSING) ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 40px;
+  }
+
+  .grid > div {
+    min-width: 0;
+  }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #dddddd;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1.5px solid #333333;
+    background: #0f0f0f;
+    color: #ffffff;
+    font-size: 15px;
+    transition: 0.25s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #4f9cff;
+    box-shadow: 0 0 0 3px rgba(79,155,255,0.2);
+  }
+
+  /* ---------- Buttons ---------- */
+  .actions {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.25s ease;
+  }
+
+  #predictBtn {
+    background: #4f9cff;
+    color: white;
+  }
+
+  #predictBtn:hover {
+    background: #277aff;
+  }
+
+  #fillExample {
+    background: #333333;
+    color: #ffffff;
+    margin-left: 10px;
+  }
+
+  #fillExample:hover {
+    background: #444444;
+  }
+
+  #result {
+    margin-top: 16px;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 700;
+    color: #00ff9d;
+    min-height: 28px;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 13px;
+    color: #888888;
+  }
+
+  /* ---------- Responsive Adjustments ---------- */
+  @media(max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media(max-width: 700px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media(max-width: 450px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>Body Fat Predictor</h1>
+  <div class="grid">
+
+    <div><label>Density</label><input id="Density" type="number" step="any"></div>
+    <div><label>Age</label><input id="Age" type="number"></div>
+    <div><label>Weight</label><input id="Weight" type="number" step="any"></div>
+    <div><label>Height</label><input id="Height" type="number" step="any"></div>
+
+    <div><label>Neck</label><input id="Neck" type="number"></div>
+    <div><label>Chest</label><input id="Chest" type="number"></div>
+    <div><label>Abdomen</label><input id="Abdomen" type="number"></div>
+    <div><label>Hip</label><input id="Hip" type="number"></div>
+
+    <div><label>Thigh</label><input id="Thigh" type="number"></div>
+    <div><label>Knee</label><input id="Knee" type="number"></div>
+    <div><label>Ankle</label><input id="Ankle" type="number"></div>
+    <div><label>Biceps</label><input id="Biceps" type="number"></div>
+
+    <div><label>Forearm</label><input id="Forearm" type="number"></div>
+    <div><label>Wrist</label><input id="Wrist" type="number"></div>
+
+    <div class="actions">
+      <button id="predictBtn">Predict Body Fat %</button>
+      <button id="fillExample">Fill Example</button>
+      <div id="result"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer at the bottom -->
+<footer class="footer">
+  © <span id="year"></span> Yash Bawaskar
+</footer>
+
+<script src="/static/script.js"></script>
+<script>
+  // Set current year dynamically
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
